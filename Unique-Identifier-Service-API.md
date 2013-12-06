@@ -3,6 +3,8 @@
 ***
 
 uniqueId/createCloudIdLocal?providerId=....&recordId=...  
+**Method**  
+GET  
 **Returns**  
 CloudId  
 **Throws**  
@@ -13,6 +15,8 @@ Creates an eCloud Identifier (11 alphanumeric character id) and associates it wi
 ***
 
 uniqueId/createCloudIdNoLocal?providerId=...  
+**Method**  
+GET  
 **Returns**  
 CloudId	 
 **Throws**  
@@ -23,6 +27,8 @@ Creates a local and an eCloud Identifier and associates them. The local identifi
 ***
 
 uniqueId/getCloudId?providerId=...&recordId=...  
+**Method**  
+GET  
 **Returns**  
 CloudId  
 **Throws**  
@@ -33,6 +39,8 @@ Retrieves the CloudId of a record based on the provider identifier and the local
 ***
 
 uniqueId/getLocalIds?cloudId=...  
+**Method**  
+GET  
 **Returns**  
 List::LocalId  
 **Throws**  
@@ -43,6 +51,8 @@ Retrieves the local identifiers of a record based on the cloud identifier
 ***
 
 uniqueId/getLocalIdsByProvider?providerId=...&start={recordId to start from}(optional)&to=...(optional)  
+**Method**  
+GET  
 **Returns**  
 List::LocalId  
 **Throws**  
@@ -53,6 +63,8 @@ Retrieves the local identifiers for a supplied provider. It supports pagination 
 ***
 
 uniqueId/getCloudIdsByProvider?providerId=...&start={cloudId to start from}(optional)&to=... (optional)  
+**Method**  
+GET  
 **Returns**  
 List::CloudId  
 **Throws**  
@@ -63,6 +75,8 @@ Retrieves the cloud identifiers for a supplied provider. It supports pagination 
 ***
 	
 uniqueId/createMapping?cloudId=...&providerId=...&recordId=...  
+**Method**  
+GET  
 **Returns**  
 HTTP-OK  
 **Throws**  
@@ -73,6 +87,8 @@ Create a mapping between a cloud identifier a provider identifier and a record i
 ***
 
 uniqueId/removeMappingByLocalId?providerId=...&recordId=...  
+**Method**  
+DELETE  
 **Returns**  
 HTTP-OK  
 **Throws**  
@@ -83,6 +99,8 @@ Invalidate the mapping between a recordId and a cloud identifier
 ***
 
 uniqueId/deleteGlobalId?cloudId=...  
+**Method**  
+DELETE  
 **Returns**  
 HTTP-OK  
 **Throws**  
