@@ -1,8 +1,8 @@
 This guide will show you how to use Europeana Cloud API to perform some basic operations.
 
-**To start with this tutorial you have to have an user account. Please ask eCloud admin to create one for you.**
+To start with this tutorial you have to have an user account. Please ask eCloud admin to create one for you.
 
-1. Creating data provider 
+### Creating data provider
 Only data providers can upload data to eCloud. Let's start with creating one:
 
 ```bash
@@ -39,4 +39,6 @@ The response should look like this:
   }
 }
 ```
+
+# 2. Creating cloud identifier
 
