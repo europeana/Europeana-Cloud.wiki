@@ -5,7 +5,6 @@ This guide will show you how to use Europeana Cloud API to perform some basic op
 1. Creating data provider 
 Only data providers can upload data to eCloud. Let's start with creating one:
 
-### HTTP API
 ```bash
 curl -X POST -H "Content-Type: application/json" --user user:password -d '{
     "organisationWebsiteURL": "example.com",
@@ -41,6 +40,3 @@ The response should look like this:
 }
 ```
 
-
-### JAVA API
-TODO
