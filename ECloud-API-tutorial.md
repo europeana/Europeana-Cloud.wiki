@@ -2,12 +2,12 @@ This document will guide you through set of basic operations in Europeana Cloud 
 
 **To start with this tutorial you have to have an user account. Please ask eCloud admin to create one for you.**
 
-### Creating data provider
+# 1. Creating data provider
 Only data providers can upload data to eCloud. Let's start with creating one. 
 
-Data Provider eCloud entry might be created using POST request. 
+Data Provider eCloud entry might be created using POST HTTP request. 
 
-You have to provide an unique identifier for your provider and specify it in providerId parameter - `exampleProvider `in our example. You can specify additional properties and send them in `data` block.
+You have to provide an unique identifier for your provider and specify it in providerId parameter - `exampleProvider `in our example. You can specify additional properties and send them as `JSON` in `data` block.
 You also have to provide your user credentials.
 
 ```bash
@@ -22,7 +22,7 @@ curl -X POST -H "Content-Type: application/json" --user user:password -d '{
 ```
 You should get a response with 200 HTTP code (created).
 
-Now we can check how our provider looks like in eCloud.
+Now we can check how `exampleProvider` looks like in eCloud.
 
 ```bash
 curl -X GET  -H "Accept: application/json" --user admin:admin -i http://example.com/ecloud/uis/data-providers/exampleProvider
@@ -46,3 +46,5 @@ The response should look like this:
 ```
 
 # 2. Creating cloud identifier
+Every eCloud record has to have an unique identifier. It is possible to create a mapping between a local identifier from data provider internal system and eCloud cloud identifier. 
+
