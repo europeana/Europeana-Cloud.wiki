@@ -2,7 +2,14 @@ This document will guide you through set of basic operations in Europeana Cloud 
 
 **To start with this tutorial you have to have an user account. Please ask eCloud admin to create one for you.**
 
-Europeana Cloud consists of set of REST services which you can interact with using their HTTP or Java API. In this tutorial you would use Unique Identifiers Service (UIS), Metadata and Content Service (MCS) and Data Lookup Service (DLS).
+Europeana Cloud consists of set of REST services which you can interact with using their HTTP or Java API. In this tutorial you would use Unique Identifiers Service (UIS), Metadata and Content Service (MCS) and Data Lookup Service (DLS). 
+
+UIS is responsible for managing unique identifiers related operations. It also allows users to create and retrieve data providers entries.
+
+MCS is the main component of eCloud. It is the storage component which is able to create, store and retrieve records. 
+
+DLS provides the search functionality for eCloud records. You can search for records and limit the results with a set of parameters.
+
 
 # 1. Creating data provider
 Only data providers can upload data to eCloud. Let's start with creating one. 
@@ -54,5 +61,7 @@ Send a POST request to UIS service and provide your data provider and local iden
 ```bash
 http://ecloud.example.com/uis/cloudIds?recordId=exampleLocalRecord&providerId=exampleProvider
 ```
+
+
 
 
