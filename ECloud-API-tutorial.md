@@ -62,7 +62,7 @@ Send a POST request to UIS service and provide your data provider and local iden
 http://ecloud.example.com/uis/cloudIds?recordId=exampleLocalRecord&providerId=exampleProvider
 ```
 
-The response should look like this:
+The response should contain the mapping between the local record and the newly created identifier - `9H9WXX872WL`:
 ```JSON
 {
    "id": "9H9WXX872WL",
@@ -73,4 +73,7 @@ The response should look like this:
 }
 ```
 
-
+We can also check another cloudIds associated with our `exampleProvider`. Let's send a GET request:
+```bash
+curl -X GET  -H "Accept: application/json"  --user admin:admin -i http://ecloud.example.com/uis/data-providers/exampleProvider/cloudIds
+```
