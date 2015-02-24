@@ -62,6 +62,15 @@ Send a POST request to UIS service and provide your data provider and local iden
 http://ecloud.example.com/uis/cloudIds?recordId=exampleLocalRecord&providerId=exampleProvider
 ```
 
-
+The response should look like this:
+```JSON
+{
+   "id": "9H9WXX872WL",
+   "localId": {
+      "providerId": "exampleProvider",
+      "recordId": "exampleLocalRecord"
+   }
+}
+```
 
 
