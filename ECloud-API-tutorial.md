@@ -54,3 +54,5 @@ Send a POST request to UIS service and provide your data provider and local iden
 ```bash
 http://ecloud.example.com/uis/cloudIds?recordId=exampleLocalRecord&providerId=exampleProvider
 ```
+
+
