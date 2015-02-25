@@ -124,7 +124,7 @@ curl -X POST --user user:password -H "Content-Type: multipart/form-data" -F "mim
 ```
 
 A TIFF image:
-
+```
 curl -X POST --user user:password -H "Content-Type: multipart/form-data" -F "mimeType=application/tif" -F "data=img.tif" http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/TIFF/versions/32233f0-bc333-1e3-919c-52dfgdfdf1/files
 ```
 
