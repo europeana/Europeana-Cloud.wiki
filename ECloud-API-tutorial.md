@@ -90,6 +90,36 @@ Now you can fill eCloud with some data.
 
 ## Creating a record
 
-Let's insert our data into eCloud. We have to different files that we want to send to eCloud. Each of them will be stored in a different representation of the same record. To create a representation send a POST 
+### Creating representations
+
+Let's insert our data into eCloud. We have to different files that we want to send to eCloud. Each of them will be stored in a different representation of the same record. To create a representation send a POST providing a name for your representation:
+
+```bash
+curl -X POST "Accept: application/json" -H "Content-Type: application/x-www-form-urlencoded" -d 'providerId=exampleProvider'  http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/TIFF
+```
+
+```bash
+curl -X POST "Accept: application/json" -H "Content-Type: application/x-www-form-urlencoded" -d 'providerId=exampleProvider'  http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/thumbnail
+```
+
+```bash
+curl -X POST "Accept: application/json" -H "Content-Type: application/x-www-form-urlencoded" -d 'providerId=exampleProvider'  http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/EDM
+```
+
+The response should have 201 Created HTTP code. During this request MCS automatically created a new version for this representation. You can reach it under the URL that you can find in the location field of the response header - e.g. `http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/EDM/versions/408f3ee0-bcf0-11e4-919c-525400ea6731`.
+
+Subsequent versions of the representation might be created to represent in example the progress of work on the data record. Versions might be persistent or temporary. Persistent versions can't be deleted????? TODO check it. -
+
+### Adding files to representations 
+
+You just created metadata entries for your data record representations. Now you can attach real data to them. Send a POST request
+
+```bash
+```
+
+
+
+
+
 
 
