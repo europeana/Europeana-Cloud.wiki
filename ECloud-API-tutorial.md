@@ -61,7 +61,7 @@ Let's assume that we have a metadata record in XML file and a an image in TIFF f
 
 In eCloud every record has a unique identifier which can be retrieved from Unique Identifiers Service. You should create one for our record. 
 
-## a. Creating cloud identifier
+## Creating cloud identifier
 Every eCloud record has to have an unique identifier. It is possible to create a mapping between a local identifier from data provider internal system and eCloud cloud identifier. 
 
 Send a POST request to UIS service and provide your data provider and local identifier as parameters.
@@ -88,7 +88,7 @@ In the response we should get a list of all cloud identifiers assigned to our pr
 
 Now you can fill eCloud with some data.
 
-## b. creating record
+## Creating a record
 
 
 
