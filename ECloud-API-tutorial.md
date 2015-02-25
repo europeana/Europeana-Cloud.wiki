@@ -124,13 +124,29 @@ curl -X POST --user user:password -H "Content-Type: multipart/form-data" -F "mim
 ```
 
 A TIFF image:
-```
+```bash
 curl -X POST --user user:password -H "Content-Type: multipart/form-data" -F "mimeType=application/tif" -F "data=img.tif" http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/TIFF/versions/32233f0-bc333-1e3-919c-52dfgdfdf1/files
 ```
 
 URI to the created files will be in location field of the response header.
 
+You can add multiple files to a representation.
 
+### Creating versions
+Versions in eCloud were introduced to model the progress of work on a data record. If you want to create the next version of your EDM representation send a request:
+
+TODO
+
+### Persisting versions
+The newly created versions are temporary one. If the version is persistent it cannot be removed. Let's make one of our representation versions a persistent one. 
+
+TODO
+
+### Deleting versions
+You can only delete a temporary version of a representation.
+
+#Creating datasets
+You can organize your provider records into logical sets called datasets. To create one send a request:
 
 
 
