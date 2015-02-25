@@ -90,6 +90,6 @@ Now you can fill eCloud with some data.
 
 ## Creating a record
 
-
+Let's insert our data into eCloud. We have to different files that we want to send to eCloud. Each of them will be stored in a different representation of the same record. To create a representation send a POST 
 
 
