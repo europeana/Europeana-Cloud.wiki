@@ -147,7 +147,16 @@ You can only delete a temporary version of a representation.
 
 #Creating datasets
 You can organize your provider records into logical sets called datasets. To create one send a request:
+```bash
+curl -X POST --user user:password -H "Content-Type: application/x-www-form-urlencoded" -d 'dataSetId=exampleDataSet' http://ecloud.examlpe.com/mcs/data-providers/exampleProvider/data-sets
+```
+You have to send dataSetId of your choice in a form.
 
+Now you can assign your records to this dataset. Send a request to `assignments` resource providing cloudId, representation name and version identifier in a form.
+
+```bash
+curl -X POST -H "Content-Type: application/x-www-form-urlencoded" -d 'cloudId=9H9WXX872WL&representationName=thumbnail&version=6ab713f0-bcf5-11e4-919c-525400ea6731' http://ecloud.example.com/mcs/data-providers/exampleProvider/data-sets/exampleDataSet/assignments
+```
 
 
 
