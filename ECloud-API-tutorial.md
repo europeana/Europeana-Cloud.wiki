@@ -118,6 +118,8 @@ You just created metadata entries for your data record representation. Now you c
 curl -X POST --user user:password -H "Content-Type: multipart/form-data" -F "mimeType=application/xml" -F "data=datastsax.txt" http://iks-kbase.synat.pcss.pl:9090/mcs/records/9H9WXX872WL/representations/thumb/versions/6ab713f0-bcf5-11e4-919c-525400ea6731/files
 ```
 
+URI to the created files will be in location field of the response header.
+
 
 
 
