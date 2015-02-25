@@ -114,11 +114,22 @@ Subsequent versions of the representation might be created to represent in examp
 
 You just created metadata entries for your data record representation. Now you can attach real data to them. You have to choose a version you want to add file to. Send a POST request
 
+Insert a thumbnail:
 ```bash
-curl -X POST --user user:password -H "Content-Type: multipart/form-data" -F "mimeType=application/xml" -F "data=datastsax.txt" http://iks-kbase.synat.pcss.pl:9090/mcs/records/9H9WXX872WL/representations/thumb/versions/6ab713f0-bcf5-11e4-919c-525400ea6731/files
+curl -X POST --user user:password -H "Content-Type: multipart/form-data" -F "mimeType=application/png" -F "data=thumbail.png" http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/thumbnail/versions/6ab713f0-bcf5-11e4-919c-525400ea6731/files
+```
+A EDM xml file:
+```bash
+curl -X POST --user user:password -H "Content-Type: multipart/form-data" -F "mimeType=application/xml" -F "data=EDM.png" http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/EDM/versions/3xw23f0-bcf5-1e3-919c-5254sdsaq31/files
+```
+
+A TIFF image:
+
+curl -X POST --user user:password -H "Content-Type: multipart/form-data" -F "mimeType=application/tif" -F "data=img.tif" http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/TIFF/versions/32233f0-bc333-1e3-919c-52dfgdfdf1/files
 ```
 
 URI to the created files will be in location field of the response header.
+
 
 
 
