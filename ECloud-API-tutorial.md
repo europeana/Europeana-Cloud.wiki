@@ -34,7 +34,7 @@ You should get a response with 200 HTTP code (created).
 Now we can check how `exampleProvider` looks like in eCloud.
 
 ```bash
-curl -X GET  -H "Accept: application/json" --user admin:admin -i http://ecloud.example.com/uis/data-providers/exampleProvider
+curl -X GET  -H "Accept: application/json" --user user:password -i http://ecloud.example.com/uis/data-providers/exampleProvider
 ```
 
 The response should look like this:
@@ -82,7 +82,7 @@ The response should contain the mapping between the local record and the newly c
 
 You can also check another cloudIds associated with our `exampleProvider`. Let's send a GET request:
 ```bash
-curl -X GET  -H "Accept: application/json"  --user admin:admin -i http://ecloud.example.com/uis/data-providers/exampleProvider/cloudIds
+curl -X GET  -H "Accept: application/json" --user user:password -i http://ecloud.example.com/uis/data-providers/exampleProvider/cloudIds
 ```
 In the response we should get a list of all cloud identifiers assigned to our provider. 
 
@@ -95,15 +95,15 @@ Now you can fill eCloud with some data.
 Let's insert our data into eCloud. We have to different files that we want to send to eCloud. Each of them will be stored in a different representation of the same record. To create a representation send a POST providing a name for your representation:
 
 ```bash
-curl -X POST "Accept: application/json" -H "Content-Type: application/x-www-form-urlencoded" -d 'providerId=exampleProvider'  http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/TIFF
+curl -X POST "Accept: application/json" --user user:password -H "Content-Type: application/x-www-form-urlencoded" -d 'providerId=exampleProvider'  http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/TIFF
 ```
 
 ```bash
-curl -X POST "Accept: application/json" -H "Content-Type: application/x-www-form-urlencoded" -d 'providerId=exampleProvider'  http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/thumbnail
+curl -X POST "Accept: application/json" --user user:password -H "Content-Type: application/x-www-form-urlencoded" -d 'providerId=exampleProvider'  http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/thumbnail
 ```
 
 ```bash
-curl -X POST "Accept: application/json" -H "Content-Type: application/x-www-form-urlencoded" -d 'providerId=exampleProvider'  http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/EDM
+curl -X POST "Accept: application/json" --user user:password -H "Content-Type: application/x-www-form-urlencoded" -d 'providerId=exampleProvider'  http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/EDM
 ```
 
 The response should have 201 Created HTTP code. During this request MCS automatically created a new version for this representation. You can reach it under the URL that you can find in the location field of the response header - e.g. `http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/EDM/versions/408f3ee0-bcf0-11e4-919c-525400ea6731`.
@@ -112,11 +112,11 @@ Subsequent versions of the representation might be created to represent in examp
 
 ### Adding files to representations 
 
-You just created metadata entries for your data record representations. Now you can attach real data to them. Send a POST request
+You just created metadata entries for your data record representation. Now you can attach real data to them. You have to choose a version you want to add file to. Send a POST request
 
 ```bash
+curl -X POST --user user:password -H "Content-Type: multipart/form-data" -F "mimeType=application/xml" -F "data=datastsax.txt" http://iks-kbase.synat.pcss.pl:9090/mcs/records/9H9WXX872WL/representations/thumb/versions/6ab713f0-bcf5-11e4-919c-525400ea6731/files
 ```
-
 
 
 
