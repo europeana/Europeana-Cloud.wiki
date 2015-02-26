@@ -118,7 +118,7 @@ Insert a thumbnail:
 ```bash
 curl -X POST --user user:password -H "Content-Type: multipart/form-data" -F "mimeType=application/png" -F "data=thumbail.png" http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/thumbnail/versions/6ab713f0-bcf5-11e4-919c-525400ea6731/files
 ```
-A EDM xml file:
+An EDM xml file:
 ```bash
 curl -X POST --user user:password -H "Content-Type: multipart/form-data" -F "mimeType=application/xml" -F "data=EDM.png" http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/EDM/versions/3xw23f0-bcf5-1e3-919c-5254sdsaq31/files
 ```
@@ -155,9 +155,8 @@ You have to send dataSetId of your choice in a form.
 Now you can assign your records to this dataset. Send a request to `assignments` resource providing cloudId, representation name and version identifier in a form.
 
 ```bash
-curl -X POST -H "Content-Type: application/x-www-form-urlencoded" -d 'cloudId=9H9WXX872WL&representationName=thumbnail&version=6ab713f0-bcf5-11e4-919c-525400ea6731' http://ecloud.example.com/mcs/data-providers/exampleProvider/data-sets/exampleDataSet/assignments
+curl -X POST --user user:password -H "Content-Type: application/x-www-form-urlencoded" -d 'cloudId=9H9WXX872WL&representationName=thumbnail&version=6ab713f0-bcf5-11e4-919c-525400ea6731' http://ecloud.example.com/mcs/data-providers/exampleProvider/data-sets/exampleDataSet/assignments
 ```
-
 
 
 
