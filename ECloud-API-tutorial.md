@@ -135,10 +135,14 @@ You can add multiple files to a representation.
 ### Creating versions
 Versions in eCloud were introduced to model the progress of work on a data record. If you want to create the next version of your EDM representation send a request:
 
-TODO
+```bash
+curl -X POST --user user:password -H "Content-Type: application/x-www-form-urlencoded" -d 'providerId=exampleProvider' http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/EDM/
+```
+
+The URL to the newly created version will be in request header (in location field). You can add some files as we did before.
 
 ### Persisting versions
-The newly created versions are temporary one. If the version is persistent it cannot be removed. Let's make one of our representation versions a persistent one. 
+The newly created version is a temporary one. If the version is persistent it cannot be removed. Let's make one of our representation versions a persistent one. 
 
 TODO
 
