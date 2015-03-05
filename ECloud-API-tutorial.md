@@ -197,9 +197,9 @@ curl -X POST --user user:password -H "Content-Type: application/x-www-form-urlen
 
 #Permissions
 
-**_**Please note that in current version of eCloud access is limited on a level of version files. That means that version metadata is available for everybody to read. Only the content of the file is not public but it can be changed using the request above.**_**
+_Please note that in current version of eCloud access is limited on a level of version files. That means that version metadata is available for everybody to read. Only the content of the file is not public but it can be changed using the request above._
 
-**_**This is going to change in the new release when permissions will be set on versions level.**_**
+_This is going to change in the new release when permissions will be set on versions level._
 
 Let's assume that you want to make your thumbnail files publicly available. In order to do so you have to change permissions for `thumbnail` representations of your records.
 
