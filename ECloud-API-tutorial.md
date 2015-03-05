@@ -181,15 +181,17 @@ You have to send dataSetId of your choice in the form.
 Now you can assign your records to this dataset. Send a request to `assignments` resource providing cloudId, representation name and version identifier in a form.
 
 ```bash
-curl -X POST --user user:password -H "Content-Type: application/x-www-form-urlencoded" -d 'cloudId=9H9WXX872WL&representationName=thumbnail&version=6ab713f0-bcf5-11e4-919c-525400ea6731' http://ecloud.example.com/mcs/data-providers/exampleProvider/data-sets/exampleDataSet/assignments
+curl -X POST --user user:password -H "Content-Type: application/x-www-form-urlencoded" -d 'cloudId=9H9WXX872WL&representationName=thumbnail&version=6ab713f0-bcf5-11e4-919c-525400ea6731' -i http://ecloud.example.com/mcs/data-providers/exampleProvider/data-sets/exampleDataSet/assignments
 ```
 
 ##Viewing dataset contents
 Send a GET under 
 
 ```bash
-http://ecloud.example.com/mcs/data-providers/exampleProvider/data-sets/exampleDataSet/
+curl -X GET  -H "Accept: application/json" --user user:password -i  http://ecloud.example.com/mcs/data-providers/exampleProvider/data-sets/exampleDataSet/
 ```
 
 ##Removing the assignment
-
+```bash
+curl -X POST --user user:password -H "Content-Type: application/x-www-form-urlencoded" -d 'cloudId=9H9WXX872WL&representationName=thumbnail&version=6ab713f0-bcf5-11e4-919c-525400ea6731' -i http://ecloud.example.com/mcs/data-providers/exampleProvider/data-sets/exampleDataSet/assignmentst
+```
