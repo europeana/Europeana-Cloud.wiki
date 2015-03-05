@@ -208,4 +208,7 @@ curl -X POST --user user:password -i http://ecloud.example.com/mcs/records/9H9WX
 ```
 
 If you want to give permissions to another eCloud user use:
+```bash
+http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/thumbnail/versions/6ab713f0-bcf5-11e4-919c-525400ea6731/free/users/anotherUser
+```
 TODO - Manos can you fill that?
