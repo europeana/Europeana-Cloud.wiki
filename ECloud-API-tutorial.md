@@ -150,7 +150,7 @@ curl -X POST --user user:password  http://ecloud.example.com/mcs/records/9H9WXX8
 
 In response you should get a 201 code.
 
-### Deleting versions
+## Deleting versions
 Send a DELETE request:
 
 ```bash
@@ -159,6 +159,15 @@ http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/thumbnail/vers
 ```
 
 You can only delete a temporary version of a representation. If you will try to remove a persistent version you will get a 405 Method Not Allowed error.
+
+##Deleting representations 
+In order to remove a representation with all its versions send a DELETE request:
+
+```bnash
+curl -X DELETE --user user:password http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/thumbnail/
+```
+
+Of course the representation you are deleting might only contain temporary versions. 
 
 #Creating datasets
 You can organize your provider records into logical sets called datasets. To create one send a request:
@@ -172,5 +181,4 @@ Now you can assign your records to this dataset. Send a request to `assignments`
 ```bash
 curl -X POST --user user:password -H "Content-Type: application/x-www-form-urlencoded" -d 'cloudId=9H9WXX872WL&representationName=thumbnail&version=6ab713f0-bcf5-11e4-919c-525400ea6731' http://ecloud.example.com/mcs/data-providers/exampleProvider/data-sets/exampleDataSet/assignments
 ```
-
 
