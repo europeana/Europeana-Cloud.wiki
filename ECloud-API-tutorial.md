@@ -150,7 +150,8 @@ curl -X POST --user user:password  http://ecloud.example.com/mcs/records/9H9WXX8
 
 In response you should get a 201 code.
 
-## Deleting versions
+## Deleting data
+### Deleting versions
 Send a DELETE request:
 
 ```bash
@@ -160,7 +161,7 @@ http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/thumbnail/vers
 
 You can only delete a temporary version of a representation. If you will try to remove a persistent version you will get a 405 Method Not Allowed error.
 
-##Deleting representations 
+###Deleting representations 
 In order to remove a representation with all its versions send a DELETE request:
 
 ```bnash
@@ -176,9 +177,19 @@ curl -X POST --user user:password -H "Content-Type: application/x-www-form-urlen
 ```
 You have to send dataSetId of your choice in the form.
 
+##Assigning versions to datasets
 Now you can assign your records to this dataset. Send a request to `assignments` resource providing cloudId, representation name and version identifier in a form.
 
 ```bash
 curl -X POST --user user:password -H "Content-Type: application/x-www-form-urlencoded" -d 'cloudId=9H9WXX872WL&representationName=thumbnail&version=6ab713f0-bcf5-11e4-919c-525400ea6731' http://ecloud.example.com/mcs/data-providers/exampleProvider/data-sets/exampleDataSet/assignments
 ```
+
+##Viewing dataset contents
+Send a GET under 
+
+```bash
+http://ecloud.example.com/mcs/data-providers/exampleProvider/data-sets/exampleDataSet/
+```
+
+##Removing the assignment
 
