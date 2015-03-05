@@ -142,25 +142,35 @@ curl -X POST --user user:password -H "Content-Type: application/x-www-form-urlen
 The URL to the newly created version will be in request header (in location field). You can add some files as we did before.
 
 ### Persisting versions
-The newly created version is a temporary one. If the version is persistent it cannot be removed. Let's make one of our representation versions a persistent one. 
+The newly created version is a temporary one. If the version is persistent it cannot be removed. Let's make one of our representation versions a persistent one. Send a POST request
 
-TODO
+```bash
+curl -X POST --user user:password  http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/TIFF/versions/32233f0-bc333-1e3-919c-52dfgdfdf1/persist
+```
+
+In response you should get a 201 code.
 
 ### Deleting versions
-You can only delete a temporary version of a representation.
+Send a DELETE request:
+
+```bash
+curl -X DELETE --user user:password
+http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/thumbnail/versions/6ab713f0-bcf5-11e4-919c-525400ea6731/files
+```
+
+You can only delete a temporary version of a representation. If you will try to remove a persistent version you will get a 405 Method Not Allowed error.
 
 #Creating datasets
 You can organize your provider records into logical sets called datasets. To create one send a request:
 ```bash
 curl -X POST --user user:password -H "Content-Type: application/x-www-form-urlencoded" -d 'dataSetId=exampleDataSet' http://ecloud.examlpe.com/mcs/data-providers/exampleProvider/data-sets
 ```
-You have to send dataSetId of your choice in a form.
+You have to send dataSetId of your choice in the form.
 
 Now you can assign your records to this dataset. Send a request to `assignments` resource providing cloudId, representation name and version identifier in a form.
 
 ```bash
 curl -X POST --user user:password -H "Content-Type: application/x-www-form-urlencoded" -d 'cloudId=9H9WXX872WL&representationName=thumbnail&version=6ab713f0-bcf5-11e4-919c-525400ea6731' http://ecloud.example.com/mcs/data-providers/exampleProvider/data-sets/exampleDataSet/assignments
 ```
-
 
 
