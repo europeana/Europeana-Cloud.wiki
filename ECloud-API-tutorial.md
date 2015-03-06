@@ -11,9 +11,8 @@ MCS is the main component of eCloud. It is the storage component which is able t
 DLS provides the search functionality for eCloud records. You can search for records and limit the results with a set of parameters.
 
 Table of contents 
-
-[Creating data provider](#creating-data-provider)
-[Adding data to eCloud](#adding-data-to-eCloud)
+1. [Creating data provider](#creating-data-provider)
+2. [Adding data to eCloud](#adding-data-to-ecloud)
 [Creating data provider](#creating-data-provider)
 [Creating data provider](#creating-data-provider)
 [Creating data provider](#creating-data-provider)
