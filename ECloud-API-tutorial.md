@@ -15,12 +15,19 @@ Table of contents
 1. [Creating data provider](#creating-data-provider)
 2. [Adding data to eCloud](#adding-data-to-ecloud)
   * [Creating cloud identifier](#creating-cloud-identifier)
-3. [Creating a record](#creating-a-record)
-  * [Creating representations](#creating-representations)
-4. 
-[Creating data provider](#creating-data-provider)
-[Creating data provider](#creating-data-provider)
-[Creating data provider](#creating-data-provider)
+  * [Creating a record](#creating-a-record)
+    * [Creating representations](#creating-representations)
+    * [Adding files to representations](#adding-files-to-representations)
+    * [Creating versions](#creating-versions)
+    * [Persisting versions](#persisting-versions)
+  * [Deleting data](#deleting-data)
+    * [Deleting versions](#deleting-versions)
+    * [Deleting representations](#deleting-representations)
+  * [Creating datasets](#creating-datasets)
+    * [Assigning versions to datasets](#assigning-versions-to-datasets)
+    * [Viewing dataset contents](#viewing-dataset-contents)
+    * [Removing the assignment](#removing-the-assignment)
+[Permissions](#permissions)
 
 #Creating data provider
 Only data providers can upload data to eCloud. Let's start with creating one. 
