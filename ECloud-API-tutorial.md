@@ -54,27 +54,6 @@ curl -X POST -H "Content-Type: application/json" --user user:password -d '{
 ```
 You should get a response with 200 HTTP code (created).
 
-
-***
-
-
-#### Java API [DataProviderJava]
-The `UISClient` must be initialized as the first step. You have to provide your user credentials.
-
-```java
-UISClient uisClient = new UISClient("http//ecloud.example.com", "user", "password");
-```
-
-First create `DataProviderProperties` with information about some provider (name, website, etc).
-
-```java
-DataProviderProperties providerProperties = new DataProviderProperties( "example.com","address@example.com",
-"example.com/library","Example","example remarks", "John example");
-```
-
-
-***
-
 Now we can check how `exampleProvider` looks like in eCloud.
 
 
@@ -99,6 +78,37 @@ The response should look like this:
 }
 ```
 
+***
+
+
+#### Java API [DataProviderJava]
+The `UISClient` must be initialized as the first step. You have to provide your user credentials.
+
+```java
+UISClient uisClient = new UISClient("http//ecloud.example.com", "user", "password");
+```
+
+First create `DataProviderProperties` with information about some provider (name, website, etc).
+
+```java
+DataProviderProperties providerProperties = new DataProviderProperties( "example.com","address@example.com",
+"example.com/library","Example","example remarks", "John example");
+```
+Create the `Provider`
+
+```java
+uisClient.createProvider("exampleProvider", providerProperties);
+```
+
+To retrieve provider object call:
+```java
+uisClient.getDataProvider(exampleProvider);
+```
+
+***
+
+
+
 #Adding data to eCloud.
 Let's assume that we have a metadata record in XML file and a an image in TIFF file. We also have a corresponding miniature in PNG file. All the files describe one digital object so in eCloud they should exist inside of single record. XML, TIFF and PNG files are different representations of this record. 
 
@@ -107,6 +117,10 @@ In eCloud every record has a unique identifier which can be retrieved from Uniqu
 ## Creating cloud identifier
 Every eCloud record has to have an unique identifier. It is possible to create a mapping between a local identifier from data provider internal system and eCloud cloud identifier. 
 
+
+***
+
+####Creating cloud identifier using REST API
 
 Send a POST request to UIS service and provide your data provider and local identifier as parameters.
 ```bash
