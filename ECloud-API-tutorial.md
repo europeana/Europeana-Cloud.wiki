@@ -27,7 +27,7 @@ Table of contents
     * [Assigning versions to datasets](#assigning-versions-to-datasets)
     * [Viewing dataset contents](#viewing-dataset-contents)
     * [Removing the assignment](#removing-the-assignment)
-[Permissions](#permissions)
+3. [Permissions](#permissions)
 
 #Creating data provider
 Only data providers can upload data to eCloud. Let's start with creating one. 
