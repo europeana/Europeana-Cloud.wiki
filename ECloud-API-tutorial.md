@@ -12,7 +12,11 @@ DLS provides the search functionality for eCloud records. You can search for rec
 
 Table of contents 
 
-[Creating data provider](#Creating data provider)
+[Creating data provider](#creating-data-provider)
+[Adding data to eCloud](#adding-data-to-eCloud)
+[Creating data provider](#creating-data-provider)
+[Creating data provider](#creating-data-provider)
+[Creating data provider](#creating-data-provider)
 
 #Creating data provider
 Only data providers can upload data to eCloud. Let's start with creating one. 
@@ -57,7 +61,7 @@ The response should look like this:
 }
 ```
 
-# 2. Adding data to eCloud.
+#Adding data to eCloud.
 Let's assume that we have a metadata record in XML file and a an image in TIFF file. We also have a corresponding miniature in PNG file. All the files describe one digital object so in eCloud they should exist inside of single record. XML, TIFF and PNG files are different representations of this record. 
 
 //TODO We want to make miniature and metadata files accessible publicly but TIFF file will be private.
