@@ -15,7 +15,7 @@ Table of contents
 1. [Creating data provider](#creating-data-provider)
 2. [Adding data to eCloud](#adding-data-to-ecloud)
 2. [Adding data to eCloud](#adding-data-to-ecloud)
-  *[Creating cloud identifier](#creating-cloud-identifier)
+   * [Creating cloud identifier](#creating-cloud-identifier)
 
 [Creating data provider](#creating-data-provider)
 [Creating data provider](#creating-data-provider)
