@@ -32,6 +32,8 @@ DLS provides the search functionality for eCloud records. You can search for rec
 #Creating data provider
 Only data providers can upload data to eCloud. Let's start with creating one. 
 
+###REST API
+
 Data Provider eCloud entry might be created using POST HTTP request to Unique Identifiers Service (UIS)
 
 You have to provide an unique identifier for your provider and specify it in providerId parameter - `exampleProvider `in our example. You can specify additional properties and send them as `JSON` in `data` block.
@@ -48,6 +50,10 @@ curl -X POST -H "Content-Type: application/json" --user user:password -d '{
 }' -i http://ecloud.example.com/uis/data-providers?providerId=exampleProvider
 ```
 You should get a response with 200 HTTP code (created).
+
+###Java API
+
+
 
 Now we can check how `exampleProvider` looks like in eCloud.
 
@@ -75,12 +81,11 @@ The response should look like this:
 #Adding data to eCloud.
 Let's assume that we have a metadata record in XML file and a an image in TIFF file. We also have a corresponding miniature in PNG file. All the files describe one digital object so in eCloud they should exist inside of single record. XML, TIFF and PNG files are different representations of this record. 
 
-//TODO We want to make miniature and metadata files accessible publicly but TIFF file will be private.
-
 In eCloud every record has a unique identifier which can be retrieved from Unique Identifiers Service. You should create one for our record. 
 
 ## Creating cloud identifier
 Every eCloud record has to have an unique identifier. It is possible to create a mapping between a local identifier from data provider internal system and eCloud cloud identifier. 
+
 
 Send a POST request to UIS service and provide your data provider and local identifier as parameters.
 ```bash
