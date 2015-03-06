@@ -51,7 +51,21 @@ curl -X POST -H "Content-Type: application/json" --user user:password -d '{
 ```
 You should get a response with 200 HTTP code (created).
 
-###Java API
+###### Java API [DataProviderJava]
+The `UISClient` must be initialized as the first step. You have to provide your user credentials.
+
+```java
+UISClient uisClient = new UISClient("http//ecloud.example.com", "user", "password");
+```
+
+First create `DataProviderProperties` with information about some provider (name, website, etc).
+
+```java
+DataProviderProperties providerProperties = new DataProviderProperties( "example.com","address@example.com",
+"example.com/library","Example","example remarks", "John example");
+```
+
+
 
 
 
