@@ -35,7 +35,7 @@ Only data providers can upload data to eCloud. Let's start with creating one.
 
 ***
 
-#### REST API [DataProviderRest]
+#### REST API [CreatingDataProviderRest]
 
 Data Provider eCloud entry might be created using POST HTTP request to Unique Identifiers Service (UIS)
 
