@@ -226,7 +226,7 @@ On every call of `createRepresentation()` a new `Representation` is created (the
 
 For example:
 ```java
-System.out.println(reprUri);
+System.out.println(edmUri);
 ```
 
 will return:
