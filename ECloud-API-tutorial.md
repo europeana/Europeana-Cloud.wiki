@@ -17,8 +17,8 @@ DLS provides the search functionality for eCloud records. You can search for rec
  * [Java API](#java-api-creatingdataprovider)
 2. [Adding data to eCloud](#adding-data-to-ecloud)
   * [Creating cloud identifier](#creating-cloud-identifier)
-    * [REST API](#rest-api-addingdatatoecloud)
-    * [Java API](#java-api-addingdatatoecloud)
+    * [REST API](#rest-api-creatingcloudidentifier)
+    * [Java API](#java-api-creatingcloudidentifier)
   * [Creating a record](#creating-a-record)
     * [Creating representations](#creating-representations)
     * [Adding files to representations](#adding-files-to-representations)
@@ -39,7 +39,7 @@ Only data providers can upload data to eCloud. Let's start with creating one.
 
 ***
 
-#### REST API [CreatingDataProvider]
+####Creating data provider using REST API
 
 Data Provider eCloud entry might be created using POST HTTP request to Unique Identifiers Service (UIS)
 
@@ -85,7 +85,7 @@ The response should look like this:
 ***
 
 
-#### Java API [CreatingDataProvider]
+####Creating data provider using Java API
 The `UISClient` must be initialized as the first step. You have to provide your user credentials.
 
 ```java
@@ -150,15 +150,31 @@ In the response we should get a list of all cloud identifiers assigned to our pr
 
 ***
 
-Java API
+####Creating cloud identifier using Java API
 
+```java
+// provide "exampleProvider" created in the previous step)
+CloudId cloudId = uisClient.createCloudId("providerId");
+```
+
+You can also check another cloudIds associated with our `exampleProvider`. 
+```java
+ResultSlice<CloudId> cloudIds=  getCloudIdsByProvider(exampleProvider);
+```
+In the response we should get a list of all cloud identifiers assigned to our provider. 
 ***
 
 Now you can fill eCloud with some data.
 
 ## Creating a record
 
+ECloud record is a logic structure identified by cloud identifier which consists of one or many representations. Record represents a digital object and representations stand for different forms of this object e.g. a metadata record, a high resolution image, a thumbnail etc.
+
 ### Creating representations
+
+* * *
+
+#### Creating representations using REST API
 
 Let's insert our data into eCloud. We have to different files that we want to send to eCloud. Each of them will be stored in a different representation of the same record. To create a representation send a POST providing a name for your representation:
 
@@ -176,7 +192,32 @@ curl -X POST "Accept: application/json" --user user:password -H "Content-Type: a
 
 The response should have 201 Created HTTP code. During this request MCS automatically created a new version for this representation. You can reach it under the URL that you can find in the location field of the response header - e.g. `http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/EDM/versions/408f3ee0-bcf0-11e4-919c-525400ea6731`.
 
-Subsequent versions of the representation might be created to represent in example the progress of work on the data record. Versions might be persistent or temporary. Persistent versions can't be deleted????? TODO check it. -
+Subsequent versions of the representation might be created to represent in example the progress of work on the data record. Versions might be persistent or temporary. Persistent versions can't be deleted. 
+
+* * *
+
+
+#### Creating representations using REST API
+
+Let's insert our data into eCloud. We have to different files that we want to send to eCloud. Each of them will be stored in a different representation of the same record. To create a representation send a POST providing a name for your representation:
+
+```bash
+curl -X POST "Accept: application/json" --user user:password -H "Content-Type: application/x-www-form-urlencoded" -d 'providerId=exampleProvider'  http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/TIFF
+```
+
+```bash
+curl -X POST "Accept: application/json" --user user:password -H "Content-Type: application/x-www-form-urlencoded" -d 'providerId=exampleProvider'  http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/thumbnail
+```
+
+```bash
+curl -X POST "Accept: application/json" --user user:password -H "Content-Type: application/x-www-form-urlencoded" -d 'providerId=exampleProvider'  http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/EDM
+```
+
+The response should have 201 Created HTTP code. During this request MCS automatically created a new version for this representation. You can reach it under the URL that you can find in the location field of the response header - e.g. `http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/EDM/versions/408f3ee0-bcf0-11e4-919c-525400ea6731`.
+
+Subsequent versions of the representation might be created to represent in example the progress of work on the data record. Versions might be persistent or temporary. Persistent versions can't be deleted. 
+
+* * *
 
 ### Adding files to representations 
 
