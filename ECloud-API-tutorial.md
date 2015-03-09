@@ -210,9 +210,7 @@ RecordServiceClient recordClient = new RecordServiceClient("http://ecloud.exampl
 FileServiceClient fileClient = new FileServiceClient("http://ecloud.example.com/mcs", "user", "password");
 ```
 
-### Creating a representation  
-
-It is assumed a `Provider` and a `CloudId` are already inserted in the system, as shown in the previous section.
+It is assumed the appriopriate `Provider` and a `CloudId` are already inserted in the system, as shown in the previous section.
 
 ```java
 // CloudId created in previous step
