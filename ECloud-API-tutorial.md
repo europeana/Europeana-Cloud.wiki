@@ -197,23 +197,59 @@ Subsequent versions of the representation might be created to represent in examp
 * * *
 
 
-#### Creating representations using REST API
+#### Creating representations using Java API
 
-Let's insert our data into eCloud. We have to different files that we want to send to eCloud. Each of them will be stored in a different representation of the same record. To create a representation send a POST providing a name for your representation:
+Let's insert our data into eCloud. We have to different files that we want to send to eCloud. Each of them will be stored in a different representation of the same record.
 
-```bash
-curl -X POST "Accept: application/json" --user user:password -H "Content-Type: application/x-www-form-urlencoded" -d 'providerId=exampleProvider'  http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/TIFF
+Both the `RecordServiceClient` and the `FileServiceClient` must first be initialized. 
+
+```java
+RecordServiceClient recordClient = new RecordServiceClient("http://ecloud.example.com/mcs", "user", "password");
+```
+```java
+FileServiceClient fileClient = new FileServiceClient("http://ecloud.example.com/mcs", "user", "password");
 ```
 
-```bash
-curl -X POST "Accept: application/json" --user user:password -H "Content-Type: application/x-www-form-urlencoded" -d 'providerId=exampleProvider'  http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/thumbnail
+### Creating a representation  
+
+It is assumed a `Provider` and a `CloudId` are already inserted in the system, as shown in the previous section.
+
+```java
+// CloudId created in previous step
+URI edmUri = recordClient.createRepresentation("9H9WXX872WL", "EMD", "exampleProvider");
+
+URI tiffUri = recordClient.createRepresentation("9H9WXX872WL", "TIFF", "exampleProvider");
+
+URI thumbUri = recordClient.createRepresentation("9H9WXX872WL", "thumbnail", "exampleProvider");
+
 ```
 
-```bash
-curl -X POST "Accept: application/json" --user user:password -H "Content-Type: application/x-www-form-urlencoded" -d 'providerId=exampleProvider'  http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/EDM
+On every call of `createRepresentation()` a new `Representation` is created (the old ones still remain alive). The representation can be accessed by the URI returned. 
+
+For example:
+```java
+System.out.println(reprUri);
 ```
 
-The response should have 201 Created HTTP code. During this request MCS automatically created a new version for this representation. You can reach it under the URL that you can find in the location field of the response header - e.g. `http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/EDM/versions/408f3ee0-bcf0-11e4-919c-525400ea6731`.
+will return:
+```java
+http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/EDM/versions/b17c4f60-70d0-11e4-8fe1-00163eefc9c8
+```
+
+
+Entering the URI in a browser will return the representation:
+```xml
+<representation>
+  <allVersionsUri>http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/EDM/versions</allVersionsUri>
+  <cloudId>9H9WXX872WL</cloudId>
+  <creationDate>2014-11-20T17:11:32.193+01:00</creationDate>
+  <dataProvider>exampleProvider</dataProvider>
+  <persistent>false</persistent>
+  <representationName>EDM</representationName>
+  <uri>http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/EDM/versions/b17c4f60-70d0-11e4-8fe1-00163eefc9c8</uri>
+  <version>b17c4f60-70d0-11e4-8fe1-00163eefc9c8</version>
+</representation>
+```
 
 Subsequent versions of the representation might be created to represent in example the progress of work on the data record. Versions might be persistent or temporary. Persistent versions can't be deleted. 
 
