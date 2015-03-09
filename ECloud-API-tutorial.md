@@ -17,6 +17,8 @@ DLS provides the search functionality for eCloud records. You can search for rec
  * [Java API](#java-api-creatingdataprovider)
 2. [Adding data to eCloud](#adding-data-to-ecloud)
   * [Creating cloud identifier](#creating-cloud-identifier)
+    * [REST API](#rest-api-addingdatatoecloud)
+    * [Java API](#java-api-addingdatatoecloud)
   * [Creating a record](#creating-a-record)
     * [Creating representations](#creating-representations)
     * [Adding files to representations](#adding-files-to-representations)
@@ -145,6 +147,12 @@ You can also check another cloudIds associated with our `exampleProvider`. Let's
 curl -X GET  -H "Accept: application/json" --user user:password -i http://ecloud.example.com/uis/data-providers/exampleProvider/cloudIds
 ```
 In the response we should get a list of all cloud identifiers assigned to our provider. 
+
+***
+
+Java API
+
+***
 
 Now you can fill eCloud with some data.
 
