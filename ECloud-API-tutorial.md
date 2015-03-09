@@ -13,6 +13,8 @@ DLS provides the search functionality for eCloud records. You can search for rec
 ## Table of contents 
 
 1. [Creating data provider](#creating-data-provider)
+ * [REST API](#rest-api-creatingdataprovider)
+ * [Java API]
 2. [Adding data to eCloud](#adding-data-to-ecloud)
   * [Creating cloud identifier](#creating-cloud-identifier)
   * [Creating a record](#creating-a-record)
@@ -35,7 +37,7 @@ Only data providers can upload data to eCloud. Let's start with creating one.
 
 ***
 
-#### REST API [CreatingDataProviderRest]
+#### REST API [CreatingDataProvider]
 
 Data Provider eCloud entry might be created using POST HTTP request to Unique Identifiers Service (UIS)
 
@@ -81,7 +83,7 @@ The response should look like this:
 ***
 
 
-#### Java API [DataProviderJava]
+#### Java API [CreatingDataProvider]
 The `UISClient` must be initialized as the first step. You have to provide your user credentials.
 
 ```java
