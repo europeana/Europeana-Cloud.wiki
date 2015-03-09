@@ -255,7 +255,13 @@ Subsequent versions of the representation might be created to represent in examp
 
 ### Adding files to representations 
 
-You just created metadata entries for your data record representation. Now you can attach real data to them. You have to choose a version you want to add file to. Send a POST request
+You just created metadata entries for your data record representation. Now you can attach real data to them. You have to choose a version you want to add file to. 
+
+***
+
+####Adding files to representation using REST API
+
+Send a POST request:
 
 Insert a thumbnail:
 ```bash
@@ -274,6 +280,44 @@ curl -X POST --user user:password -H "Content-Type: multipart/form-data" -F "mim
 URI to the created files will be in location field of the response header.
 
 You can add multiple files to a representation.
+
+***
+
+
+####Adding files to representation using Java API
+
+```java
+String myXml = "<myxml><someElement /></myxml>";
+        
+byte[] bytes = myXml.getBytes("UTF-8");
+InputStream contentStream = new ByteArrayInputStream(bytes);
+String mediaType = "text/xml";
+
+URI myXmlUri = fileClient.uploadFile(cloudId.getId(), "edm", "b17c4f60-70d0-11e4-8fe1-00163eefc9c8", contentStream, mediaType);
+```
+
+On every call of `uploadFile()` a URI is returned that provides access to the uploaded content.
+
+For example:
+```java
+System.out.println(myXmlUri);
+```
+
+will return 
+```java
+http://ecloud.eanadev.org:8080/ecloud-service-mcs-rest-0.3-SNAPSHOT/records/L9WSPSMVQ85/representations/edm/versions/b17c4f60-70d0-11e4-8fe1-00163eefc9c8/files/ef9322a1-5416-4109-a727-2bdfecbf352d
+```
+
+However, accessing this URI from your browser is NOT possible, as the uploaded content is by default locked and not accessible to the public. 
+
+
+### Accessing the uploaded File  
+
+Accessing the uploaded content is possible by using the `FileServiceClient` with the same username + password used to create the content. For example:
+
+```java
+InputStream myInputStream = fileClient.getFile(cloudId.getId(), "edm", "b17c4f60-70d0-11e4-8fe1-00163eefc9c8", "ef9322a1-5416-4109-a727-2bdfecbf352d");
+```
 
 ### Creating versions
 Versions in eCloud were introduced to model the progress of work on a data record. If you want to create the next version of your EDM representation send a request:
