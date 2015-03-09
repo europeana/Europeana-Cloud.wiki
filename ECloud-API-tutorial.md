@@ -311,7 +311,7 @@ http://ecloud.eanadev.org:8080/ecloud-service-mcs-rest-0.3-SNAPSHOT/records/L9WS
 However, accessing this URI from your browser is NOT possible, as the uploaded content is by default locked and not accessible to the public. 
 
 
-### Accessing the uploaded File  
+##### Accessing the uploaded File  
 
 Accessing the uploaded content is possible by using the `FileServiceClient` with the same username + password used to create the content. For example:
 
@@ -319,8 +319,15 @@ Accessing the uploaded content is possible by using the `FileServiceClient` with
 InputStream myInputStream = fileClient.getFile(cloudId.getId(), "edm", "b17c4f60-70d0-11e4-8fe1-00163eefc9c8", "ef9322a1-5416-4109-a727-2bdfecbf352d");
 ```
 
+***
+
 ### Creating versions
-Versions in eCloud were introduced to model the progress of work on a data record. If you want to create the next version of your EDM representation send a request:
+Versions in eCloud were introduced to model the progress of work on a data record. 
+
+***
+### Creating versions using REST API
+
+If you want to create the next version of your EDM representation send a request:
 
 ```bash
 curl -X POST --user user:password -H "Content-Type: application/x-www-form-urlencoded" -d 'providerId=exampleProvider' http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/EDM/
