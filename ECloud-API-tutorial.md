@@ -39,7 +39,7 @@ Only data providers can upload data to eCloud. Let's start with creating one.
 
 ***
 
-####Creating data provider using REST API
+######Creating data provider using REST API
 
 Data Provider eCloud entry might be created using POST HTTP request to Unique Identifiers Service (UIS)
 
@@ -85,7 +85,7 @@ The response should look like this:
 ***
 
 
-####Creating data provider using Java API
+######Creating data provider using Java API
 The `UISClient` must be initialized as the first step. You have to provide your user credentials.
 
 ```java
@@ -124,7 +124,7 @@ Every eCloud record has to have an unique identifier. It is possible to create a
 
 ***
 
-####Creating cloud identifier using REST API
+######Creating cloud identifier using REST API
 
 Send a POST request to UIS service and provide your data provider and local identifier as parameters.
 ```bash
@@ -150,7 +150,7 @@ In the response we should get a list of all cloud identifiers assigned to our pr
 
 ***
 
-####Creating cloud identifier using Java API
+######Creating cloud identifier using Java API
 
 ```java
 // provide "exampleProvider" created in the previous step)
@@ -174,7 +174,7 @@ ECloud record is a logic structure identified by cloud identifier which consists
 
 * * *
 
-#### Creating representations using REST API
+######Creating representations using REST API
 
 Let's insert our data into eCloud. We have to different files that we want to send to eCloud. Each of them will be stored in a different representation of the same record. To create a representation send a POST providing a name for your representation:
 
@@ -197,7 +197,7 @@ Subsequent versions of the representation might be created to represent in examp
 * * *
 
 
-#### Creating representations using Java API
+######Creating representations using Java API
 
 Let's insert our data into eCloud. We have to different files that we want to send to eCloud. Each of them will be stored in a different representation of the same record.
 
@@ -259,7 +259,7 @@ You just created metadata entries for your data record representation. Now you c
 
 ***
 
-####Adding files to representation using REST API
+######Adding files to representation using REST API
 
 Send a POST request:
 
@@ -284,7 +284,7 @@ You can add multiple files to a representation.
 ***
 
 
-####Adding files to representation using Java API
+######Adding files to representation using Java API
 
 ```java
 String myXml = "<myxml><someElement /></myxml>";
@@ -311,7 +311,7 @@ http://ecloud.eanadev.org:8080/ecloud-service-mcs-rest-0.3-SNAPSHOT/records/L9WS
 However, accessing this URI from your browser is NOT possible, as the uploaded content is by default locked and not accessible to the public. 
 
 
-##### Accessing the uploaded File  
+* Accessing the uploaded File  *
 
 Accessing the uploaded content is possible by using the `FileServiceClient` with the same username + password used to create the content. For example:
 
