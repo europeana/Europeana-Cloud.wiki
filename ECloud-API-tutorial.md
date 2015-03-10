@@ -325,7 +325,7 @@ InputStream myInputStream = fileClient.getFile(cloudId.getId(), "edm", "b17c4f60
 Versions in eCloud were introduced to model the progress of work on a data record. 
 
 ***
-### Creating versions using REST API
+###### Creating versions using REST API
 
 If you want to create the next version of your EDM representation send a request:
 
