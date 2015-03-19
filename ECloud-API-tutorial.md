@@ -38,8 +38,14 @@ DLS provides the search functionality for eCloud records. You can search for rec
       * [JAVA API](#deleting-versions-using-java-api)
   * [Creating datasets](#creating-datasets)
     * [Assigning versions to datasets](#assigning-versions-to-datasets)
+      * [REST API](#assigning-versions-to-datasets-using-rest-api)
+      * [JAVA API](#assigning-versions-to-datasets-using-java-api)
     * [Viewing dataset contents](#viewing-dataset-contents)
+      * [REST API](#viewing-dataset-contents-using-rest-api)
+      * [JAVA API](#viewing-dataset-contents-using-java-api)
     * [Removing the assignment](#removing-the-assignment)
+      * [REST API](#removing-the-assignment-using-rest-api)
+      * [JAVA API](#removing-the-assignment-using-java-api)
 3. [Permissions](#permissions)
 
 #Creating data provider
@@ -401,6 +407,9 @@ You can only delete a temporary version of a representation. If you will try to 
 Deleting representations with all its versions is only possible for users with admin permissions.
 
 #Creating datasets
+
+***
+#####Creating datasets using REST API
 You can organize your provider records into logical sets called datasets. To create one send a request:
 ```bash
 curl -X POST --user user:password -H "Content-Type: application/x-www-form-urlencoded" -d 'dataSetId=exampleDataSet' http://ecloud.examlpe.com/mcs/data-providers/exampleProvider/data-sets
@@ -431,6 +440,8 @@ curl -X POST --user user:password -H "Content-Type: application/x-www-form-urlen
 
 **_This is going to change in the new release when permissions will be set on versions level._**
 
+***
+#####Playing with permissions using REST API
 Let's assume that you want to make your thumbnail files publicly available. In order to do so you have to change permissions for `thumbnail` representations of your records.
 
 ```bash
@@ -441,4 +452,7 @@ If you want to give permissions to another eCloud user use:
 ```bash
 http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/thumbnail/versions/6ab713f0-bcf5-11e4-919c-525400ea6731/free/users/anotherUser
 ```
-TODO - Manos can you fill that?
+
+***
+#####Playing with permissions using JAVA API
+NOT IMPLEMENTED YET!
