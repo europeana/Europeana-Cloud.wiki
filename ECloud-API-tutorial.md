@@ -341,8 +341,33 @@ curl -X POST --user user:password -H "Content-Type: application/x-www-form-urlen
 
 The URL to the newly created version will be in request header (in location field). You can add some files as we did before.
 
+***
+###### Creating versions using JAVA API
+
+If you want to create the next version of your EDM representation send a request:
+
+```bash
+curl -X POST --user user:password -H "Content-Type: application/x-www-form-urlencoded" -d 'providerId=exampleProvider' http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/EDM/
+```
+
+The URL to the newly created version will be in request header (in location field). You can add some files as we did before.
+
 ### Persisting versions
-The newly created version is a temporary one. If the version is persistent it cannot be removed. Let's make one of our representation versions a persistent one. Send a POST request
+The newly created version is a temporary one. If the version is persistent it cannot be removed. Let's make one of our representation versions a persistent one. 
+
+***
+
+##### Persisting versions using REST API
+Send a POST request
+
+```bash
+curl -X POST --user user:password  http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/TIFF/versions/32233f0-bc333-1e3-919c-52dfgdfdf1/persist
+```
+
+In response you should get a 201 code.
+
+##### Persisting versions using JAVA API
+Send a POST request
 
 ```bash
 curl -X POST --user user:password  http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/TIFF/versions/32233f0-bc333-1e3-919c-52dfgdfdf1/persist
