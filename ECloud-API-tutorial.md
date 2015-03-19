@@ -30,6 +30,8 @@ DLS provides the search functionality for eCloud records. You can search for rec
       * [REST API](#creating-versions-using-rest-api)
       * [JAVA API](#creating-versions-using-java-api)
     * [Persisting versions](#persisting-versions)
+      * [REST API](#persisting-versions-using-rest-api)
+      * [JAVA API](#persisting-versions-using-java-api)
   * [Deleting data](#deleting-data)
     * [Deleting versions](#deleting-versions)
     * [Deleting representations](#deleting-representations)
