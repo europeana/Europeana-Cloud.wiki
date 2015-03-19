@@ -221,7 +221,6 @@ FileServiceClient fileClient = new FileServiceClient("http://ecloud.example.com/
 It is assumed the appriopriate `Provider` and a `CloudId` are already inserted in the system, as shown in the previous section.
 
 ```java
-// CloudId created in previous step
 URI edmUri = recordClient.createRepresentation("9H9WXX872WL", "EMD", "exampleProvider");
 
 URI tiffUri = recordClient.createRepresentation("9H9WXX872WL", "TIFF", "exampleProvider");
@@ -346,13 +345,14 @@ The URL to the newly created version will be in request header (in location fiel
 ***
 ###### Creating versions using JAVA API
 
-If you want to create the next version of your EDM representation send a request:
+Java Client to create a new representation version uses `createRepresentation` method. In order to create one another version you just have to again call:
 
-```bash
-curl -X POST --user user:password -H "Content-Type: application/x-www-form-urlencoded" -d 'providerId=exampleProvider' http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/EDM/
+```java
+URI newVersion = recordClient.createRepresentation("9H9WXX872WL", "EMD", "exampleProvider");
 ```
 
-The URL to the newly created version will be in request header (in location field). You can add some files as we did before.
+Return URI will point on the newly created version.
+
 
 ### Persisting versions
 The newly created version is a temporary one. If the version is persistent it cannot be removed. Let's make one of our representation versions a persistent one. 
