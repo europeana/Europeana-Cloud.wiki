@@ -16,6 +16,7 @@ DLS provides the search functionality for eCloud records. You can search for rec
  * [REST API](#creating-data-provider-using-rest-api)
  * [Java API](#creating-data-provider-using-java-api)
 2. [Adding data to eCloud](#adding-data-to-ecloud)
+
   2.1. [Creating cloud identifier](#creating-cloud-identifier)
     * [REST API](#creating-cloud-identifier-using-rest-api)
     * [Java API](#creating-cloud-identifier-using-java-api)
@@ -23,6 +24,7 @@ DLS provides the search functionality for eCloud records. You can search for rec
     * [Creating representations](#creating-representations)
       * [REST API](#creating-representations-using-rest-api)
       * [JAVA API](#creating-representations-using-java-api)
+
   2.3. [Adding files to representations](#adding-files-to-representations)
       * [REST API](#adding-files-to-representation-using-rest-api)
       * [JAVA API](#adding-files-to-representation-using-java-api)
