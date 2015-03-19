@@ -351,7 +351,7 @@ Java Client to create a new representation version uses `createRepresentation` m
 URI newVersion = recordClient.createRepresentation("9H9WXX872WL", "EMD", "exampleProvider");
 ```
 
-Return URI will point on the newly created version.
+Returned URI will point on the newly created version.
 
 
 ### Persisting versions
@@ -369,13 +369,10 @@ curl -X POST --user user:password  http://ecloud.example.com/mcs/records/9H9WXX8
 In response you should get a 201 code.
 
 ##### Persisting versions using JAVA API
-Send a POST request
 
-```bash
-curl -X POST --user user:password  http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/TIFF/versions/32233f0-bc333-1e3-919c-52dfgdfdf1/persist
+```java
+recordClient.persistRepresentation(9H9WXX872WL, TIFF, 32233f0-bc333-1e3-919c-52dfgdfdf1);
 ```
-
-In response you should get a 201 code.
 
 ## Deleting data
 ### Deleting versions
