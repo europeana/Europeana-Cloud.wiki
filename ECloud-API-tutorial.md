@@ -417,21 +417,56 @@ curl -X POST --user user:password -H "Content-Type: application/x-www-form-urlen
 You have to send dataSetId of your choice in the form.
 
 ##Assigning versions to datasets
+***
+#####Assigning versions to datasets using REST API
 Now you can assign your records to this dataset. Send a request to `assignments` resource providing cloudId, representation name and version identifier in a form.
 
 ```bash
 curl -X POST --user user:password -H "Content-Type: application/x-www-form-urlencoded" -d 'cloudId=9H9WXX872WL&representationName=thumbnail&version=6ab713f0-bcf5-11e4-919c-525400ea6731' -i http://ecloud.example.com/mcs/data-providers/exampleProvider/data-sets/exampleDataSet/assignments
 ```
 
-##Viewing dataset contents
+***
+#####Assigning versions to datasets using JAVA API
+`DataSetServiceClient` must be initialized first.
+```java
+DataSetServiceClient datasetClient = new DataSetServiceClient("http://ecloud.example.com/mcs", "user", "password");
+```
+Now you can assign your records to this dataset. Use `DataSetServiceClient#assignRepresentationToDataSet` method providing cloudId, dataSet id, providerId, representation name and version identifier as parameters.
 
+```java
+datasetClient.assignRepresentationToDataSet("exampleProvider", "exampleDataSet", "9H9WXX872WL","thumbnail","6ab713f0-bcf5-11e4-919c-525400ea6731")
+```
+***
+
+##Viewing dataset contents
+***
+##Viewing dataset contents using REST API
 ```bash
 curl -X GET  -H "Accept: application/json" --user user:password -i  http://ecloud.example.com/mcs/data-providers/exampleProvider/data-sets/exampleDataSet/
 ```
 
+***
+##Viewing dataset contents using REST API
+Provide provider id and data set id.
+```java
+List<Representation> representations = datasetClient.getDataSetRepresentations("exampleProvider", "exampleDataSet");
+```
+***
+
 ##Removing the assignment
+***
+#####Removing the assignment using REST API
+To remove the connection between representation version and dataset send POST request
 ```bash
 curl -X POST --user user:password -H "Content-Type: application/x-www-form-urlencoded" -d 'cloudId=9H9WXX872WL&representationName=thumbnail&version=6ab713f0-bcf5-11e4-919c-525400ea6731' -i http://ecloud.example.com/mcs/data-providers/exampleProvider/data-sets/exampleDataSet/assignments
+```
+
+***
+#####Removing the assignment using REST API
+To remove the connection between representation version and dataset use `DataSetServiceClient#unassignRepresentationFromDataSet` method. Provide: providerId, dataSetId, cloudId, representationName:
+
+```java
+datasetClient.unassignRepresentationFromDataSet("exampleProvider", "exampleDataSet","thumbnail","version=6ab713f0-bcf5-11e4-919c-525400ea6731");
 ```
 
 #Permissions
