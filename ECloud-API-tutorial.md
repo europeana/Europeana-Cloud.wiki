@@ -23,7 +23,7 @@ DLS provides the search functionality for eCloud records. You can search for rec
     * [Creating representations](#creating-representations)
       * [REST API](#creating-representations-using-rest-api)
       * [JAVA API](#creating-representations-using-java-api)
-  *[Adding files to representations](#adding-files-to-representations)
+ * [Adding files to representations](#adding-files-to-representations)
       * [REST API](#adding-files-to-representation-using-rest-api)
       * [JAVA API](#adding-files-to-representation-using-java-api)
     * [Creating versions](#creating-versions)
