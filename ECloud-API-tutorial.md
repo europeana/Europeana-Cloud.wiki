@@ -349,7 +349,7 @@ The URL to the newly created version will be in request header (in location fiel
 ***
 ###### Creating versions using JAVA API
 
-Java Client to create a new representation version uses `createRepresentation` method. In order to create one another version you just have to again call:
+Java Client to create a new representation version uses `createRepresentation` method. In order to create one another version you just have to again call (specifing cloudId, representationName, providerId):
 
 ```java
 URI newVersion = recordClient.createRepresentation("9H9WXX872WL", "EMD", "exampleProvider");
@@ -373,21 +373,32 @@ curl -X POST --user user:password  http://ecloud.example.com/mcs/records/9H9WXX8
 In response you should get a 201 code.
 
 ##### Persisting versions using JAVA API
-
+Use persistRepresentation
 ```java
-recordClient.persistRepresentation(9H9WXX872WL, TIFF, 32233f0-bc333-1e3-919c-52dfgdfdf1);
+recordClient.persistRepresentation("9H9WXX872WL", "TIFF", "32233f0-bc333-1e3-919c-52dfgdfdf1");
 ```
 
 ## Deleting data
 ### Deleting versions
+
+***
+##### Deleting versions using REST API
 Send a DELETE request:
 
 ```bash
 curl -X DELETE --user user:password
-http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/thumbnail/versions/6ab713f0-bcf5-11e4-919c-525400ea6731/files
+http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/thumbnail/versions/6ab713f0-bcf5-11e4-919c-525400ea6731/
 ```
 
-You can only delete a temporary version of a representation. If you will try to remove a persistent version you will get a 405 Method Not Allowed error.
+***
+##### Deleting versions using JAVA API
+
+Use `deleteRepresentation` method of `RecordServiceClient` class, specifying cloudId, representationName and versionId:
+```java
+recordClient.deleteRepresentation("9H9WXX872WL", "thumbnail", "6ab713f0-bcf5-11e4-919c-525400ea6731");
+```
+***
+You can only delete a temporary version of a representation. If you will try to remove a persistent version you will get a 405 Method Not Allowed error (`CannotModifyPersistentRepresentationException` in Java)
 
 ###Deleting representations 
 In order to remove a representation with all its versions send a DELETE request:
