@@ -36,9 +36,6 @@ DLS provides the search functionality for eCloud records. You can search for rec
     * [Deleting versions](#deleting-versions)
       * [REST API](#deleting-versions-using-rest-api)
       * [JAVA API](#deleting-versions-using-java-api)
-    * [Deleting representations](#deleting-representations)
-      * [REST API](#deleting-representations-using-rest-api)
-      * [JAVA API](#deleting-representations-using-java-api)
   * [Creating datasets](#creating-datasets)
     * [Assigning versions to datasets](#assigning-versions-to-datasets)
     * [Viewing dataset contents](#viewing-dataset-contents)
@@ -400,16 +397,8 @@ Use `deleteRepresentation` method of `RecordServiceClient` class, specifying clo
 recordClient.deleteRepresentation("9H9WXX872WL", "thumbnail", "6ab713f0-bcf5-11e4-919c-525400ea6731");
 ```
 ***
-You can only delete a temporary version of a representation. If you will try to remove a persistent version you will get a 405 Method Not Allowed error (`CannotModifyPersistentRepresentationException` in Java)
-
-###Deleting representations 
-In order to remove a representation with all its versions send a DELETE request:
-
-```bnash
-curl -X DELETE --user user:password http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/thumbnail/
-```
-
-Of course the representation you are deleting might only contain temporary versions. 
+You can only delete a temporary version of a representation. If you will try to remove a persistent version you will get a 405 Method Not Allowed error (`CannotModifyPersistentRepresentationException` in Java).
+Deleting representations with all its versions is only possible for users with admin permissions.
 
 #Creating datasets
 You can organize your provider records into logical sets called datasets. To create one send a request:
