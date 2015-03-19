@@ -372,6 +372,8 @@ curl -X POST --user user:password  http://ecloud.example.com/mcs/records/9H9WXX8
 
 In response you should get a 201 code.
 
+*** 
+
 ##### Persisting versions using JAVA API
 Use `RecordServiceClient#persistRepresentation` method and specify cloudId, representationName and versionId:
 ```java
