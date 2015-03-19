@@ -1,4 +1,4 @@
-This document will guide you through set of basic operations in Europeana Cloud (eCloud). 
+This document will guide you through set of basic operations in Europeana Cloud (eCloud). It doesn't cover all the functionalities. For further information please read the API documentation. 
 
 **To start with this tutorial you have to have an user account. Please ask eCloud admin to create one for you.**
 
@@ -34,7 +34,11 @@ DLS provides the search functionality for eCloud records. You can search for rec
       * [JAVA API](#persisting-versions-using-java-api)
   * [Deleting data](#deleting-data)
     * [Deleting versions](#deleting-versions)
+      * [REST API](#deleting-versions-using-rest-api)
+      * [JAVA API](#deleting-versions-using-java-api)
     * [Deleting representations](#deleting-representations)
+      * [REST API](#deleting-representations-using-rest-api)
+      * [JAVA API](#deleting-representations-using-java-api)
   * [Creating datasets](#creating-datasets)
     * [Assigning versions to datasets](#assigning-versions-to-datasets)
     * [Viewing dataset contents](#viewing-dataset-contents)
