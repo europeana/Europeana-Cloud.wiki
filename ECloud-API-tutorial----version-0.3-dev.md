@@ -1,4 +1,4 @@
-***Consistent with API ver 0.3-snapshot (20.03.2015) ***
+***Consistent with API ver 0.3-snapshot (20.03.2015)***
 
 This document will guide you through set of basic operations in Europeana Cloud (eCloud). It doesn't cover all the functionalities. For further information please read the API documentation. 
 
