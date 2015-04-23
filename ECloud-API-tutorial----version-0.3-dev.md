@@ -1,4 +1,8 @@
+***Consistent with API ver 0.3-snapshot (20.03.2015) ***
+
 This document will guide you through set of basic operations in Europeana Cloud (eCloud). It doesn't cover all the functionalities. For further information please read the API documentation. 
+
+
 
 **To start with this tutorial you have to have an user account. Please ask eCloud admin to create one for you.**
 
