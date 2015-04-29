@@ -484,12 +484,12 @@ datasetClient.unassignRepresentationFromDataSet("exampleProvider", "exampleDataS
 Let's assume that you want to make your thumbnail files publicly available. In order to do so you have to change permissions for `thumbnail` representations of your records.
 
 ```bash
-curl -X POST --user user:password -i http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/thumbnail/versions/6ab713f0-bcf5-11e4-919c-525400ea6731/free
+curl -X POST --user user:password -i http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/thumbnail/versions/6ab713f0-bcf5-11e4-919c-525400ea6731/permit
 ```
 
 If you want to give permissions to another eCloud user use:
 ```bash
-http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/thumbnail/versions/6ab713f0-bcf5-11e4-919c-525400ea6731/free/users/anotherUser
+curl -X POST --user user:password http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/thumbnail/versions/6ab713f0-bcf5-11e4-919c-525400ea6731/users/anotherUser/permit/permission
 ```
 
 ***
