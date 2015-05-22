@@ -283,16 +283,16 @@ Send a POST request:
 
 Insert a thumbnail:
 ```bash
-curl -X POST --user user:password -H "Content-Type: multipart/form-data" -F "mimeType=application/png" -F "data=thumbail.png" http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/thumbnail/versions/6ab713f0-bcf5-11e4-919c-525400ea6731/files
+curl -X POST --user user:password -H "Content-Type: multipart/form-data" -F "mimeType=application/png" -F "data=@thumbail.png" http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/thumbnail/versions/6ab713f0-bcf5-11e4-919c-525400ea6731/files
 ```
 An EDM xml file:
 ```bash
-curl -X POST --user user:password -H "Content-Type: multipart/form-data" -F "mimeType=application/xml" -F "data=EDM.png" http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/EDM/versions/3xw23f0-bcf5-1e3-919c-5254sdsaq31/files
+curl -X POST --user user:password -H "Content-Type: multipart/form-data" -F "mimeType=application/xml" -F "data=@EDM.png" http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/EDM/versions/3xw23f0-bcf5-1e3-919c-5254sdsaq31/files
 ```
 
 A TIFF image:
 ```bash
-curl -X POST --user user:password -H "Content-Type: multipart/form-data" -F "mimeType=application/tif" -F "data=img.tif" http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/TIFF/versions/32233f0-bc333-1e3-919c-52dfgdfdf1/files
+curl -X POST --user user:password -H "Content-Type: multipart/form-data" -F "mimeType=application/tif" -F "data=@img.tif" http://ecloud.example.com/mcs/records/9H9WXX872WL/representations/TIFF/versions/32233f0-bc333-1e3-919c-52dfgdfdf1/files
 ```
 
 URI to the created files will be in location field of the response header.
