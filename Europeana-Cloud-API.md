@@ -1,14 +1,12 @@
 # *Developer Tutorial v0.3*
 
-* auto-gen TOC:
-{:toc}
+<img src="http://pro.europeana.eu/files/Images/Footer_logos/eCloud_logo_footer%20%284%29.png" width="200">
 
-![Europeana Cloud logo](http://pro.europeana.eu/files/Images/Footer_logos/eCloud_logo_footer%20%284%29.png)
 # Introduction
 
 Europeana Cloud is Europeana’s new cloud-based infrastructure for storing and sharing cultural heritage data. The goal of this tutorial is to introduce its API for developers. 
 
-The data stored by Europeana Cloud  is structured according to the Europeana Cloud Data Model (NOTE:  Please be aware that Europeana Cloud Data Model is different thing that the Europeana Data Model (EDM). Differences between these models are presented later on in this tutorial.). The API of Europeana Cloud consists of standard REST services over HTTP which allow structuring data in such a way and storing it in the system. To use the API, it is essential first to understand the data model, the subject of the next section.
+The data stored by Europeana Cloud  is structured according to the Europeana Cloud Data Model (NOTE:  Please be aware that Europeana Cloud Data Model is different thing that the Europeana Data Model (EDM). Differences between these models are presented later on in this tutorial). The API of Europeana Cloud consists of standard REST services over HTTP which allow structuring data in such a way and storing it in the system. To use the API, it is essential first to understand the data model, the subject of the next section.
 
 # Data Model
 
