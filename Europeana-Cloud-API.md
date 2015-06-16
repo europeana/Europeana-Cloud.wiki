@@ -2,6 +2,35 @@
 
 <img src="http://pro.europeana.eu/files/Images/Footer_logos/eCloud_logo_footer%20%284%29.png" width="200">
 
+
+
+<!-- toc -->
+
+* [Introduction](#introduction)
+* [Data Model](#data-model)
+* [Using the API](#using-the-api)
+* [Data Providers](#data-providers)
+  * [Creation](#creation)
+* [Identifiers](#identifiers)
+  * [Creation](#creation)
+  * [Listing](#listing)
+* [Records, Representations and Files](#records-representations-and-files)
+  * [Representations](#representations)
+  * [Files and Versions](#files-and-versions)
+  * [Deletion](#deletion)
+* [Datasets](#datasets)
+  * [Creation](#creation)
+  * [Modification](#modification)
+  * [Listing](#listing)
+  * [Deletion](#deletion)
+* [Permissions](#permissions)
+  * [Permission Granularity](#permission-granularity)
+  * [Using Permissions](#using-permissions)
+* [Future Work and Contact](#future-work-and-contact)
+
+<!-- toc stop -->
+
+
 # Introduction
 
 Europeana Cloud is Europeana’s new cloud-based infrastructure for storing and sharing cultural heritage data. The goal of this tutorial is to introduce its API for developers. 
