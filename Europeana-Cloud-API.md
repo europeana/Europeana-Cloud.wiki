@@ -1,5 +1,6 @@
 # *Developer Tutorial v0.3*
 
+* auto-gen TOC:
 {:toc}
 
 ![Europeana Cloud logo](http://pro.europeana.eu/files/Images/Footer_logos/eCloud_logo_footer%20%284%29.png)
