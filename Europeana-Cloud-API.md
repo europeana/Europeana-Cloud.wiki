@@ -1,6 +1,6 @@
 # *Developer Tutorial v0.3*
 
-<img src="http://pro.europeana.eu/files/Images/Footer_logos/eCloud_logo_footer%20%284%29.png" width="200">
+<img src="http://pro.europeana.eu/files/Images/Footer_logos/eCloud_logo_footer%20%284%29.png" align="right"  width="200">
 
 
 
@@ -41,7 +41,8 @@ The data stored by Europeana Cloud  is structured according to the Europeana Clo
 
 The goal of Europeana Cloud is to allow storing, sharing and processing data of various types. The data model was designed to capture relationships between various pieces of data which support data aggregation workflows. Several types of entities make up the data model.
  
-![](https://raw.githubusercontent.com/europeana/Europeana-Cloud/f79a40fba235ff4397556e2a2553d22c1dba0f1d/etc/tutorial/images/image_0.png)
+
+<a href="https://raw.githubusercontent.com/europeana/Europeana-Cloud/f79a40fba235ff4397556e2a2553d22c1dba0f1d/etc/tutorial/images/image_0.png"><img src="https://raw.githubusercontent.com/europeana/Europeana-Cloud/f79a40fba235ff4397556e2a2553d22c1dba0f1d/etc/tutorial/images/image_0.png" width="600"></a>
 
 Digital objects and metadata records, most common types of cultural heritage data, are stored in physical files. Often several files represent the same object, for example a master file of a scanned artwork and a metadata record of this artwork. We call these different ways to represent a cultural heritage object *representations*. In the last example we’ll then have two representations: one for the scan and one for the metadata record. It is possible that one representation will contain several physical files, for example when a newspaper scan is spread over several files, one for each page.
 
@@ -55,19 +56,19 @@ This data model can look complicated, but it really is not. We’d like to demon
 
 Think a data provider who has a metadata record about a painting in an XML file, a scan of the painting in a TIFF file and a preview version of the scan in a JPG file. To store this data in Europeana Cloud the data provider could create a record consisting of three representations conveniently named after the file types - XML, TIFF and JPG. But such approach may be misleading if for some reason both the full and preview version of the image will be in JPG format or if XML format will be also used to store metadata in another schema. Therefore the suggestion is to avoid representation names limited to the technical file format and use more meaningful names e.g. "master", “preview”, “EDM”, “METS” etc. especially that the information about technical file formats can be retrieved from Europeana Cloud as technical metadata associated with versions (NOTE:  It is also planned to develop guidelines regarding the shared representations naming to facilitate the reuse of representations in the aggregation workflow. This development will be part of the process of migration of Europeana data to Europeana Cloud storage services.). Each representation will have one file and the entire structure will look like this:
 
-![](https://raw.githubusercontent.com/europeana/Europeana-Cloud/f79a40fba235ff4397556e2a2553d22c1dba0f1d/etc/tutorial/images/image_1.png)
+<a href="https://raw.githubusercontent.com/europeana/Europeana-Cloud/f79a40fba235ff4397556e2a2553d22c1dba0f1d/etc/tutorial/images/image_1.png"><img src="https://raw.githubusercontent.com/europeana/Europeana-Cloud/f79a40fba235ff4397556e2a2553d22c1dba0f1d/etc/tutorial/images/image_1.png" width="400"></a>
 
 Our data provider can decide that one of the representations needs to be added a new file:
 
-![](https://raw.githubusercontent.com/europeana/Europeana-Cloud/f79a40fba235ff4397556e2a2553d22c1dba0f1d/etc/tutorial/images/image_2.png)
+<a href="https://raw.githubusercontent.com/europeana/Europeana-Cloud/f79a40fba235ff4397556e2a2553d22c1dba0f1d/etc/tutorial/images/image_2.png"><img src="https://raw.githubusercontent.com/europeana/Europeana-Cloud/f79a40fba235ff4397556e2a2553d22c1dba0f1d/etc/tutorial/images/image_2.png" width="400"></a>
 
 One day a better scan of the painting arrives and the TIFF representation is added another version:
 
-![](https://raw.githubusercontent.com/europeana/Europeana-Cloud/f79a40fba235ff4397556e2a2553d22c1dba0f1d/etc/tutorial/images/image_3.png)
+<a href="https://raw.githubusercontent.com/europeana/Europeana-Cloud/f79a40fba235ff4397556e2a2553d22c1dba0f1d/etc/tutorial/images/image_3.png"><img src="https://raw.githubusercontent.com/europeana/Europeana-Cloud/f79a40fba235ff4397556e2a2553d22c1dba0f1d/etc/tutorial/images/image_3.png" width="400"></a>
 
 Finally, our data provider can add more records to the system and divide them into two groups. For this two datasets are created and individual records are assigned to these datasets:
 
-![](https://raw.githubusercontent.com/europeana/Europeana-Cloud/f79a40fba235ff4397556e2a2553d22c1dba0f1d/etc/tutorial/images/image_4.png)
+<a href="https://raw.githubusercontent.com/europeana/Europeana-Cloud/f79a40fba235ff4397556e2a2553d22c1dba0f1d/etc/tutorial/images/image_4.png"><img src="https://raw.githubusercontent.com/europeana/Europeana-Cloud/f79a40fba235ff4397556e2a2553d22c1dba0f1d/etc/tutorial/images/image_4.png" width="400"></a>
 
 Finally, it is important to mention the relation between the described data model and [EDM](http://pro.europeana.eu/page/edm-documentation), Europeana Data Model. EDM is a high-level conceptual model for describing cultural heritage objects. As you just saw, the Europeana Cloud Data Model is a low-level model for storage and aggregation purposes. The models serve different needs and are easily compatible. Europeana Cloud Data Model can store EDM representations in parallel to representations in other formats. In the future we can also consider working out some relationships between the two but at the moment they are not related.
 
@@ -352,4 +353,4 @@ curl -X POST --user user:password https://cloud.europeana.eu/api/records/9H9WXX8
 
 Europeana Cloud is now in its alpha phase. During the remainder of the project we’ll improve the platform and the API based on the feedback from the community. 
 
-We welcome your feedback. Please write to pavel.kats@europeana.eu.
+We welcome your feedback. Please write to pavel.kats at europeana.eu.
