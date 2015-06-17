@@ -68,7 +68,7 @@ One day a better scan of the painting arrives and the TIFF representation is add
 
 Finally, our data provider can add more records to the system and divide them into two groups. For this two datasets are created and individual records are assigned to these datasets:
 
-<a href="https://raw.githubusercontent.com/europeana/Europeana-Cloud/f79a40fba235ff4397556e2a2553d22c1dba0f1d/etc/tutorial/images/image_4.png"><img src="https://raw.githubusercontent.com/europeana/Europeana-Cloud/f79a40fba235ff4397556e2a2553d22c1dba0f1d/etc/tutorial/images/image_4.png" width="500"></a>
+<a href="https://raw.githubusercontent.com/europeana/Europeana-Cloud/f79a40fba235ff4397556e2a2553d22c1dba0f1d/etc/tutorial/images/image_4.png"><img src="https://raw.githubusercontent.com/europeana/Europeana-Cloud/f79a40fba235ff4397556e2a2553d22c1dba0f1d/etc/tutorial/images/image_4.png" width="600"></a>
 
 Finally, it is important to mention the relation between the described data model and [EDM](http://pro.europeana.eu/page/edm-documentation), Europeana Data Model. EDM is a high-level conceptual model for describing cultural heritage objects. As you just saw, the Europeana Cloud Data Model is a low-level model for storage and aggregation purposes. The models serve different needs and are easily compatible. Europeana Cloud Data Model can store EDM representations in parallel to representations in other formats. In the future we can also consider working out some relationships between the two but at the moment they are not related.
 
