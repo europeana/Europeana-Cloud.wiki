@@ -354,3 +354,6 @@ curl -X POST --user user:password https://cloud.europeana.eu/api/records/9H9WXX8
 Europeana Cloud is now in its alpha phase. During the remainder of the project we’ll improve the platform and the API based on the feedback from the community. 
 
 We welcome your feedback. Please write to pavel.kats at europeana.eu.
+
+# Reference
+//TODO put rest api docs here
