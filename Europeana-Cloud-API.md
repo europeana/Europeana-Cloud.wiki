@@ -356,4 +356,6 @@ Europeana Cloud is now in its alpha phase. During the remainder of the project w
 We welcome your feedback. Please write to pavel.kats at europeana.eu.
 
 # Reference
-//TODO put rest api docs here
+Here are the links to REST API documentation:
+https://felicia.man.poznan.pl/docs/v0.3/mcs/
+https://felicia.man.poznan.pl/docs/v0.3/mcs/
