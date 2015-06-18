@@ -358,7 +358,11 @@ We welcome your feedback. Please write to pavel.kats at europeana.eu.
 # Reference
 Here are the links to REST API documentation:
 https://felicia.man.poznan.pl/docs/v0.3/uis/
+
 https://felicia.man.poznan.pl/docs/v0.3/mcs/
+
 https://felicia.man.poznan.pl/docs/v0.3/dls/
+
 https://felicia.man.poznan.pl/docs/v0.3/dps/
+
 https://felicia.man.poznan.pl/docs/v0.3/aas/
