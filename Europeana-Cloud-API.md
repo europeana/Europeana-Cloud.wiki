@@ -247,7 +247,7 @@ curl -X POST "Accept: application/json" --user user:password -H "Content-Type: a
 When successful, the response will have HTTP status code 201 (Created). Note that when a new representation is created, it is automatically assigned a new version. This new version can be reached directly using a URL which is returned in the *location* field of the response header. The URL will be of the following format:
 
 ```bash
-https://cloud.europeana.eu/api/records/9H9WXX872WL/representations/EDM/versions/408f3ee0-bcf0-11e4-919c-525400ea6731
+https://cloud.europeana.eu/api/records/9H9WXX872WL/representations/thumbnail/versions/6ab713f0-bcf5-11e4-919c-525400ea6731
 ```
 
 Subsequent versions of a representation can be created further in the future, for example to reflect ongoing work on a file. 
