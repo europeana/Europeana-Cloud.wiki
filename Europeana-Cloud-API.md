@@ -260,7 +260,11 @@ You just created metadata entries for your data representations. Now it’s time
 curl -X POST --user user:password -H "Content-Type: multipart/form-data" -F "mimeType=application/png" -F "data=@thumbnail.png" https://cloud.europeana.eu/api/records/9H9WXX872WL/representations/thumbnail/versions/6ab713f0-bcf5-11e4-919c-525400ea6731/files
 ```
 
-URI of the newly added file will be returned in the *location* field of the response header TBD: example. 
+URI of the newly added file will be returned in the *location* field of the response header:
+
+```bash
+https://cloud.europeana.eu/api/records/9H9WXX872WL/representations/thumbnail/versions/6ab713f0-bcf5-11e4-919c-525400ea6731/files/141bf166-532d-4ebb-8a41-c4db22ed4925 
+```
 
 You can add multiple files to a version.
 
