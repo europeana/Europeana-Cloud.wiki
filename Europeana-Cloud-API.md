@@ -230,7 +230,7 @@ A record is the central entity of the storage system. It has a global identifier
 
 ## Representations
 
-Lets gets back to our example in the Data Model section. Say that you want to create a record out of the three files you have. Each one will be stored in a different representation. Creating new representations is done using the [/records](https://loheria.man.poznan.pl/docs/mcs/#-1566816021) REST endpoint:
+Lets get back to our example in the Data Model section. Say that you want to create a record out of the three files you have. Each one will be stored in a different representation. Creating new representations is done using the [/records](https://loheria.man.poznan.pl/docs/mcs/#-1566816021) REST endpoint:
 
 ```bash
 curl -X POST "Accept: application/json" --user user:password -H "Content-Type: application/x-www-form-urlencoded" -d 'providerId=exampleProvider'  https://cloud.europeana.eu/api/records/9H9WXX872WL/representations/TIFF
