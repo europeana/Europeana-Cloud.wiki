@@ -303,7 +303,7 @@ curl -X POST --user user:password -H "Content-Type: application/x-www-form-urlen
 
 ## Modification
 
-Having created one, you can assign your representation versions to this dataset. To do this use the [/assignments](https://loheria.man.poznan.pl/docs/mcs/#1914399726) call providing the global id, the representation name and the version identifier. If you want pass the version identifier parameter, the latest persistent version will be assigned to data set.
+Having created one, you can assign your representation versions to this dataset. To do this use the [/assignments](https://loheria.man.poznan.pl/docs/mcs/#1914399726) call providing the global id, the representation name and the version identifier. If you won't pass the version identifier parameter, the latest persistent version will be assigned to data set.
 
 
 ```bash
