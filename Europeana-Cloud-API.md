@@ -33,9 +33,9 @@
 
 # Introduction
 
-Europeana Cloud is Europeana’s new cloud-based infrastructure for storing and sharing cultural heritage data. The goal of this tutorial is to introduce its API for developers. 
+Europeana Cloud is Europeana’s new cloud-based infrastructure for storing and sharing cultural heritage data. The goal of this tutorial is to introduce its API to developers. 
 
-The data stored by Europeana Cloud  is structured according to the Europeana Cloud Data Model (NOTE:  Please be aware that Europeana Cloud Data Model is different thing that the Europeana Data Model (EDM). Differences between these models are presented later on in this tutorial). The API of Europeana Cloud consists of standard REST services over HTTP which allow structuring data in such a way and storing it in the system. To use the API, it is essential first to understand the data model, the subject of the next section.
+The data stored by Europeana Cloud  is structured according to the Europeana Cloud Data Model (NOTE:  Please be aware that Europeana Cloud Data Model is different thing than the Europeana Data Model (EDM). Differences between these models are presented later on in this tutorial). The API of Europeana Cloud consists of standard REST services over HTTP which allow structuring data in such a way and storing it in the system. To use the API, it is essential first to understand the data model, the subject of the next section.
 
 # Data Model
 
@@ -54,15 +54,15 @@ Finally records can be grouped for various reasons. These groups of records are 
 
 This data model can look complicated, but it really is not. We’d like to demonstrate it with a simple example from real life. 
 
-Think a data provider who has a metadata record about a painting in an XML file, a scan of the painting in a TIFF file and a preview version of the scan in a JPG file. To store this data in Europeana Cloud the data provider could create a record consisting of three representations conveniently named after the file types - XML, TIFF and JPG. But such approach may be misleading if for some reason both the full and preview version of the image will be in JPG format or if XML format will be also used to store metadata in another schema. Therefore the suggestion is to avoid representation names limited to the technical file format and use more meaningful names e.g. "master", “preview”, “EDM”, “METS” etc. especially that the information about technical file formats can be retrieved from Europeana Cloud as technical metadata associated with versions (NOTE:  It is also planned to develop guidelines regarding the shared representations naming to facilitate the reuse of representations in the aggregation workflow. This development will be part of the process of migration of Europeana data to Europeana Cloud storage services.). Each representation will have one file and the entire structure will look like this:
+Think a data provider who has a metadata record about a painting in an XML file, a scan of the painting in a TIFF file and a preview version of the scan in a JPG file. To store this data in Europeana Cloud the data provider could create a record consisting of three representations conveniently named after the file types - XML, TIFF and JPG. But such an approach may be misleading if for some reason both the full and preview version of the image will be in JPG format or if XML format will be also used to store metadata in another schema. Therefore the suggestion is to avoid representation names limited to the technical file format and use more meaningful names e.g. "master", “preview”, “EDM”, “METS” etc. especially that the information about technical file formats can be retrieved from Europeana Cloud as technical metadata associated with versions (NOTE:  It is also planned to develop guidelines regarding the shared representations naming to facilitate the reuse of representations in the aggregation workflow. This development will be part of the process of migration of Europeana data to Europeana Cloud storage services.). Each representation will have one file and the entire structure will look like this:
 
 <a href="https://raw.githubusercontent.com/europeana/Europeana-Cloud/f79a40fba235ff4397556e2a2553d22c1dba0f1d/etc/tutorial/images/image_1.png"><img src="https://raw.githubusercontent.com/europeana/Europeana-Cloud/f79a40fba235ff4397556e2a2553d22c1dba0f1d/etc/tutorial/images/image_1.png" width="400"></a>
 
-Our data provider can decide that one of the representations needs to be added a new file:
+Our data provider can decide that to one of the representations a new file needs to be added:
 
 <a href="https://raw.githubusercontent.com/europeana/Europeana-Cloud/f79a40fba235ff4397556e2a2553d22c1dba0f1d/etc/tutorial/images/image_2.png"><img src="https://raw.githubusercontent.com/europeana/Europeana-Cloud/f79a40fba235ff4397556e2a2553d22c1dba0f1d/etc/tutorial/images/image_2.png" width="400"></a>
 
-One day a better scan of the painting arrives and the TIFF representation is added another version:
+One day a better scan of the painting arrives and another version is added to the TIFF representation:
 
 <a href="https://raw.githubusercontent.com/europeana/Europeana-Cloud/f79a40fba235ff4397556e2a2553d22c1dba0f1d/etc/tutorial/images/image_3.png"><img src="https://raw.githubusercontent.com/europeana/Europeana-Cloud/f79a40fba235ff4397556e2a2553d22c1dba0f1d/etc/tutorial/images/image_3.png" width="400"></a>
 
@@ -80,15 +80,15 @@ Here are some technical essentials to start using the API:
 
 * To use the API one needs a user. Obtain one from the Europeana Cloud team.
 
-* The tutorial below demonstrates the API calls using the popular command line utility cURL for submitting HTTP requests. One can equally use any other way to submit HTTP requests
+* The part of the Tutorial below gives examples and demonstrates demonstrates the API calls using the popular command line utility cURL for submitting HTTP requests.  One can use other tools to submit HTTP requests if desired.
 
-* In the future we’ll also provide convenient client-side libraries in popular languages, such as Java. 
+* In the future we'll also provide convenient client-side libraries in popular languages, such as Java. 
 
 * In the examples below user credentials are provided using the *--user* parameter
 
 # Data Providers
 
-Each piece of data uploaded to Europeana Cloud is to be owned by a data provider. You can manage the data providers - create, update and delete them - using the API. Let's start with creating one. This is done using the [/data-providers](https://loheria.man.poznan.pl/docs/uis/#-962478344) method. 
+Each piece of data uploaded to Europeana Cloud is to be owned by a data provider. You can manage the data providers - create or update them - using the API. Let's start with creating one. This is done using the [/data-providers](https://loheria.man.poznan.pl/docs/uis/#-962478344) method. 
 
 ## Creation
 
