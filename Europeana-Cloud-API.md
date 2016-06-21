@@ -364,12 +364,12 @@ We welcome your feedback. Please write to pavel.kats at europeana.eu.
 # Reference
 Here are the links to REST API documentation:
 
-https://felicia.man.poznan.pl/docs/v0.3/uis/
+https://cloud.europeana.eu/docs/now/uis/
 
-https://felicia.man.poznan.pl/docs/v0.3/mcs/
+https://cloud.europeana.eu/docs/now/mcs/
 
-https://felicia.man.poznan.pl/docs/v0.3/dls/
+https://cloud.europeana.eu/docs/now/dls/
 
-https://felicia.man.poznan.pl/docs/v0.3/dps/
+https://cloud.europeana.eu/docs/now/dps/
 
-https://felicia.man.poznan.pl/docs/v0.3/aas/
+https://cloud.europeana.eu/docs/now/aas/
